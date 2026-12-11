@@ -1,0 +1,162 @@
+{
+  "dataset": "dev_bench_npu_real_v2 (120 real Ascend 910B3 ProteinMPNN + ESM-2 650M + ESMFold designs)",
+  "ablation": [
+    {
+      "method": "All-120 Unfiltered",
+      "top30_pass": 0.3083,
+      "top30_ci_lo": 0.225,
+      "top30_ci_hi": 0.3917,
+      "p_vs_mpnn": 1.0,
+      "top30_scTM": 0.953,
+      "top30_scRMSD": 0.8903,
+      "top30_pLDDT": 78.56,
+      "top30_ggap": -0.0583,
+      "top4_pass": 0.3083,
+      "top4_div": 0.9917,
+      "top4_ggap": -0.0583,
+      "top4_gate": false
+    },
+    {
+      "method": "ProteinMPNN Only",
+      "top30_pass": 0.3,
+      "top30_ci_lo": 0.1667,
+      "top30_ci_hi": 0.5,
+      "p_vs_mpnn": 1.0,
+      "top30_scTM": 0.9633,
+      "top30_scRMSD": 0.8491,
+      "top30_pLDDT": 78.38,
+      "top30_ggap": 0.7,
+      "top4_pass": 0.35,
+      "top4_div": 0.975,
+      "top4_ggap": 0.175,
+      "top4_gate": false
+    },
+    {
+      "method": "ESM-2 650M Only",
+      "top30_pass": 0.4333,
+      "top30_ci_lo": 0.2667,
+      "top30_ci_hi": 0.6333,
+      "p_vs_mpnn": 0.2134,
+      "top30_scTM": 0.965,
+      "top30_scRMSD": 0.7722,
+      "top30_pLDDT": 78.77,
+      "top30_ggap": -0.1,
+      "top4_pass": 0.275,
+      "top4_div": 1.0,
+      "top4_ggap": 0.1,
+      "top4_gate": false
+    },
+    {
+      "method": "Uncalibrated Consensus",
+      "top30_pass": 0.3333,
+      "top30_ci_lo": 0.1667,
+      "top30_ci_hi": 0.5,
+      "p_vs_mpnn": 0.6094,
+      "top30_scTM": 0.9623,
+      "top30_scRMSD": 0.8267,
+      "top30_pLDDT": 78.47,
+      "top30_ggap": 0.2333,
+      "top4_pass": 0.325,
+      "top4_div": 0.975,
+      "top4_ggap": 0.175,
+      "top4_gate": false
+    },
+    {
+      "method": "H1 Only (Rank Disagreement)",
+      "top30_pass": 0.4,
+      "top30_ci_lo": 0.2333,
+      "top30_ci_hi": 0.5675,
+      "p_vs_mpnn": 0.2612,
+      "top30_scTM": 0.9641,
+      "top30_scRMSD": 0.8385,
+      "top30_pLDDT": 78.71,
+      "top30_ggap": 0.2,
+      "top4_pass": 0.35,
+      "top4_div": 0.975,
+      "top4_ggap": 0.125,
+      "top4_gate": true
+    },
+    {
+      "method": "H6 Only (Spectral Geometry)",
+      "top30_pass": 0.5,
+      "top30_ci_lo": 0.3,
+      "top30_ci_hi": 0.6667,
+      "p_vs_mpnn": 0.0888,
+      "top30_scTM": 0.9785,
+      "top30_scRMSD": 0.7476,
+      "top30_pLDDT": 80.14,
+      "top30_ggap": -0.3333,
+      "top4_pass": 0.275,
+      "top4_div": 1.0,
+      "top4_ggap": -0.125,
+      "top4_gate": true
+    },
+    {
+      "method": "He1 (Evolved exp_002)",
+      "top30_pass": 0.5667,
+      "top30_ci_lo": 0.4,
+      "top30_ci_hi": 0.7667,
+      "p_vs_mpnn": 0.0162,
+      "top30_scTM": 0.9783,
+      "top30_scRMSD": 0.7395,
+      "top30_pLDDT": 80.32,
+      "top30_ggap": -0.3333,
+      "top4_pass": 0.3,
+      "top4_div": 1.0,
+      "top4_ggap": -0.025,
+      "top4_gate": true
+    }
+  ],
+  "lobo_10fold": {
+    "lobo_top4_pass": 0.3,
+    "lobo_top4_div": 1.0,
+    "lobo_top4_ggap": -0.024999999999999967,
+    "lobo_top30_pass": 0.5666666666666667,
+    "lobo_top30_ggap": -0.3333333333333333,
+    "lobo_composite": 0.43333333333333335
+  },
+  "partial_correlations": [
+    {
+      "signal": "ProteinMPNN (s_struct)",
+      "raw_scTM": 0.2356,
+      "partial_scTM": 0.0807,
+      "partial_pLDDT": 0.0746,
+      "partial_Pass": 0.0449
+    },
+    {
+      "signal": "ESM-2 650M (s_seq)",
+      "raw_scTM": -0.0248,
+      "partial_scTM": 0.0073,
+      "partial_pLDDT": 0.095,
+      "partial_Pass": -0.0118
+    },
+    {
+      "signal": "He1 Disagreement (-|zs-zq|)",
+      "raw_scTM": 0.1802,
+      "partial_scTM": 0.1954,
+      "partial_pLDDT": 0.2645,
+      "partial_Pass": 0.1449
+    },
+    {
+      "signal": "H6 Spectral Entropy",
+      "raw_scTM": 0.6838,
+      "partial_scTM": 0.5072,
+      "partial_pLDDT": 0.4826,
+      "partial_Pass": 0.2922
+    },
+    {
+      "signal": "H6 -Anisotropy",
+      "raw_scTM": 0.6666,
+      "partial_scTM": 0.5198,
+      "partial_pLDDT": 0.432,
+      "partial_Pass": 0.2274
+    },
+    {
+      "signal": "Seq Shannon Entropy",
+      "raw_scTM": 0.426,
+      "partial_scTM": 0.0539,
+      "partial_pLDDT": 0.3161,
+      "partial_Pass": 0.228
+    }
+  ]
+}

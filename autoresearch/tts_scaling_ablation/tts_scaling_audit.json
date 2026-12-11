@@ -1,0 +1,1036 @@
+{
+  "n_total_pool": 2304,
+  "n_backbones": 18,
+  "k_select": 36,
+  "budgets": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "union_concordance": {
+    "n_union": 433,
+    "n_valid": 327,
+    "spearman_scTM_all": 0.5485,
+    "spearman_scRMSD_all": 0.6145,
+    "spearman_scTM_valid": 0.55
+  },
+  "rows": [
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "ProteinMPNN Only",
+      "targets_covered": 12,
+      "cov_frac": 0.6667,
+      "sanity_invalid_count": 11,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.6389,
+      "boltz_raw_geom_pass": 0.9167,
+      "boltz_valid_geom_pass": 0.6111,
+      "boltz_valid_geom_ci": [
+        0.4444,
+        0.7778
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 1.0,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0014,
+      "boltz_valid_pass_80": 0.5278,
+      "cons2_valid_geom_pass": 0.5556,
+      "cons2_valid_geom_ci": [
+        0.3889,
+        0.7222
+      ],
+      "cons2_pareto_f1_geom": 0.6061,
+      "boltz_goodhart_gap_80": 0.1667,
+      "score_length_spearman": 0.0295,
+      "mean_selected_length": 130.6
+    },
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "ESM-2 650M Only",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 17,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.5278,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.5,
+      "boltz_valid_geom_ci": [
+        0.3333,
+        0.6667
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.4845,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.4444,
+      "cons2_valid_geom_pass": 0.5,
+      "cons2_valid_geom_ci": [
+        0.3333,
+        0.6667
+      ],
+      "cons2_pareto_f1_geom": 0.55,
+      "boltz_goodhart_gap_80": -0.5,
+      "score_length_spearman": -0.5776,
+      "mean_selected_length": 106.7
+    },
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "MPNN + Sanity Gate",
+      "targets_covered": 9,
+      "cov_frac": 0.5,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9167,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.8889,
+      "boltz_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0129,
+      "p_vs_esm2gate_boltz_valid_geom": 0.6673,
+      "boltz_valid_pass_80": 0.7778,
+      "cons2_valid_geom_pass": 0.8056,
+      "cons2_valid_geom_ci": [
+        0.6667,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.617,
+      "boltz_goodhart_gap_80": -0.0833,
+      "score_length_spearman": 0.4487,
+      "mean_selected_length": 145.0
+    },
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "ESM-2 + Sanity Gate",
+      "targets_covered": 8,
+      "cov_frac": 0.4444,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 1.0,
+      "boltz_raw_geom_pass": 0.9444,
+      "boltz_valid_geom_pass": 0.9444,
+      "boltz_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0018,
+      "p_vs_esm2gate_boltz_valid_geom": 1.0,
+      "boltz_valid_pass_80": 0.8333,
+      "cons2_valid_geom_pass": 0.9444,
+      "cons2_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "cons2_pareto_f1_geom": 0.6044,
+      "boltz_goodhart_gap_80": -0.5833,
+      "score_length_spearman": 0.0063,
+      "mean_selected_length": 116.7
+    },
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "He1 v1 (Global Z)",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8889,
+      "boltz_raw_geom_pass": 0.8611,
+      "boltz_valid_geom_pass": 0.8611,
+      "boltz_valid_geom_ci": [
+        0.75,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0322,
+      "p_vs_esm2gate_boltz_valid_geom": 0.424,
+      "boltz_valid_pass_80": 0.7778,
+      "cons2_valid_geom_pass": 0.75,
+      "cons2_valid_geom_ci": [
+        0.6111,
+        0.8889
+      ],
+      "cons2_pareto_f1_geom": 0.6735,
+      "boltz_goodhart_gap_80": -0.5556,
+      "score_length_spearman": 0.5127,
+      "mean_selected_length": 153.3
+    },
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "He1-Pareto-Hybrid (alpha=0.1)",
+      "targets_covered": 12,
+      "cov_frac": 0.6667,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8889,
+      "boltz_raw_geom_pass": 0.8611,
+      "boltz_valid_geom_pass": 0.8611,
+      "boltz_valid_geom_ci": [
+        0.75,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0329,
+      "p_vs_esm2gate_boltz_valid_geom": 0.4209,
+      "boltz_valid_pass_80": 0.8056,
+      "cons2_valid_geom_pass": 0.75,
+      "cons2_valid_geom_ci": [
+        0.6111,
+        0.8889
+      ],
+      "cons2_pareto_f1_geom": 0.7059,
+      "boltz_goodhart_gap_80": -0.5833,
+      "score_length_spearman": 0.4875,
+      "mean_selected_length": 151.1
+    },
+    {
+      "budget_per_bb": 8,
+      "pool_size": 144,
+      "selectivity": 0.25,
+      "method": "He1 v2 (Length-Stratified)",
+      "targets_covered": 13,
+      "cov_frac": 0.7222,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8611,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.8889,
+      "boltz_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.013,
+      "p_vs_esm2gate_boltz_valid_geom": 0.6717,
+      "boltz_valid_pass_80": 0.8056,
+      "cons2_valid_geom_pass": 0.7778,
+      "cons2_valid_geom_ci": [
+        0.6389,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.749,
+      "boltz_goodhart_gap_80": -0.6389,
+      "score_length_spearman": 0.223,
+      "mean_selected_length": 131.7
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "ProteinMPNN Only",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 14,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.4722,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.5,
+      "boltz_valid_geom_ci": [
+        0.3333,
+        0.6667
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 1.0,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.4444,
+      "cons2_valid_geom_pass": 0.4167,
+      "cons2_valid_geom_ci": [
+        0.25,
+        0.5833
+      ],
+      "cons2_pareto_f1_geom": 0.4955,
+      "boltz_goodhart_gap_80": 0.1667,
+      "score_length_spearman": 0.0219,
+      "mean_selected_length": 124.4
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "ESM-2 650M Only",
+      "targets_covered": 10,
+      "cov_frac": 0.5556,
+      "sanity_invalid_count": 21,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.3889,
+      "boltz_raw_geom_pass": 0.9444,
+      "boltz_valid_geom_pass": 0.3889,
+      "boltz_valid_geom_ci": [
+        0.25,
+        0.5556
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.4785,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.3611,
+      "cons2_valid_geom_pass": 0.3889,
+      "cons2_valid_geom_ci": [
+        0.2222,
+        0.5556
+      ],
+      "cons2_pareto_f1_geom": 0.4575,
+      "boltz_goodhart_gap_80": -0.5556,
+      "score_length_spearman": -0.5528,
+      "mean_selected_length": 103.9
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "MPNN + Sanity Gate",
+      "targets_covered": 10,
+      "cov_frac": 0.5556,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8333,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.8889,
+      "boltz_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0012,
+      "p_vs_esm2gate_boltz_valid_geom": 0.6745,
+      "boltz_valid_pass_80": 0.8333,
+      "cons2_valid_geom_pass": 0.7778,
+      "cons2_valid_geom_ci": [
+        0.6389,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.6481,
+      "boltz_goodhart_gap_80": 0.1667,
+      "score_length_spearman": 0.4495,
+      "mean_selected_length": 146.1
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "ESM-2 + Sanity Gate",
+      "targets_covered": 8,
+      "cov_frac": 0.4444,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9722,
+      "boltz_raw_geom_pass": 0.9444,
+      "boltz_valid_geom_pass": 0.9444,
+      "boltz_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 1.0,
+      "boltz_valid_pass_80": 0.8889,
+      "cons2_valid_geom_pass": 0.9444,
+      "cons2_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "cons2_pareto_f1_geom": 0.6044,
+      "boltz_goodhart_gap_80": -0.5278,
+      "score_length_spearman": 0.0522,
+      "mean_selected_length": 113.9
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "He1 v1 (Global Z)",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.75,
+      "boltz_raw_geom_pass": 0.8333,
+      "boltz_valid_geom_pass": 0.8333,
+      "boltz_valid_geom_ci": [
+        0.6944,
+        0.9444
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0064,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2637,
+      "boltz_valid_pass_80": 0.7778,
+      "cons2_valid_geom_pass": 0.6389,
+      "cons2_valid_geom_ci": [
+        0.4722,
+        0.8056
+      ],
+      "cons2_pareto_f1_geom": 0.6247,
+      "boltz_goodhart_gap_80": -0.6944,
+      "score_length_spearman": 0.5067,
+      "mean_selected_length": 152.8
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "He1-Pareto-Hybrid (alpha=0.1)",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8056,
+      "boltz_raw_geom_pass": 0.8333,
+      "boltz_valid_geom_pass": 0.8333,
+      "boltz_valid_geom_ci": [
+        0.6944,
+        0.9444
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0056,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2652,
+      "boltz_valid_pass_80": 0.7778,
+      "cons2_valid_geom_pass": 0.6944,
+      "cons2_valid_geom_ci": [
+        0.5556,
+        0.8333
+      ],
+      "cons2_pareto_f1_geom": 0.6501,
+      "boltz_goodhart_gap_80": -0.6944,
+      "score_length_spearman": 0.4793,
+      "mean_selected_length": 148.3
+    },
+    {
+      "budget_per_bb": 16,
+      "pool_size": 288,
+      "selectivity": 0.125,
+      "method": "He1 v2 (Length-Stratified)",
+      "targets_covered": 13,
+      "cov_frac": 0.7222,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8056,
+      "boltz_raw_geom_pass": 0.8333,
+      "boltz_valid_geom_pass": 0.8333,
+      "boltz_valid_geom_ci": [
+        0.6944,
+        0.9444
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0058,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2504,
+      "boltz_valid_pass_80": 0.7778,
+      "cons2_valid_geom_pass": 0.7222,
+      "cons2_valid_geom_ci": [
+        0.5556,
+        0.8611
+      ],
+      "cons2_pareto_f1_geom": 0.7222,
+      "boltz_goodhart_gap_80": -0.6667,
+      "score_length_spearman": 0.2492,
+      "mean_selected_length": 130.6
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "ProteinMPNN Only",
+      "targets_covered": 7,
+      "cov_frac": 0.3889,
+      "sanity_invalid_count": 19,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.3333,
+      "boltz_raw_geom_pass": 0.9722,
+      "boltz_valid_geom_pass": 0.4444,
+      "boltz_valid_geom_ci": [
+        0.2778,
+        0.6111
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 1.0,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.4444,
+      "cons2_valid_geom_pass": 0.3333,
+      "cons2_valid_geom_ci": [
+        0.1944,
+        0.5
+      ],
+      "cons2_pareto_f1_geom": 0.359,
+      "boltz_goodhart_gap_80": 0.0556,
+      "score_length_spearman": 0.0477,
+      "mean_selected_length": 118.3
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "ESM-2 650M Only",
+      "targets_covered": 9,
+      "cov_frac": 0.5,
+      "sanity_invalid_count": 24,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.3056,
+      "boltz_raw_geom_pass": 0.9722,
+      "boltz_valid_geom_pass": 0.3056,
+      "boltz_valid_geom_ci": [
+        0.1667,
+        0.4444
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.3248,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.3056,
+      "cons2_valid_geom_pass": 0.3056,
+      "cons2_valid_geom_ci": [
+        0.1667,
+        0.4722
+      ],
+      "cons2_pareto_f1_geom": 0.3793,
+      "boltz_goodhart_gap_80": -0.4722,
+      "score_length_spearman": -0.5958,
+      "mean_selected_length": 93.9
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "MPNN + Sanity Gate",
+      "targets_covered": 8,
+      "cov_frac": 0.4444,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.7222,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.8889,
+      "boltz_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.6737,
+      "boltz_valid_pass_80": 0.8333,
+      "cons2_valid_geom_pass": 0.6944,
+      "cons2_valid_geom_ci": [
+        0.5278,
+        0.8333
+      ],
+      "cons2_pareto_f1_geom": 0.542,
+      "boltz_goodhart_gap_80": 0.1667,
+      "score_length_spearman": 0.453,
+      "mean_selected_length": 147.8
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "ESM-2 + Sanity Gate",
+      "targets_covered": 10,
+      "cov_frac": 0.5556,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9444,
+      "boltz_raw_geom_pass": 0.9444,
+      "boltz_valid_geom_pass": 0.9444,
+      "boltz_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 1.0,
+      "boltz_valid_pass_80": 0.8889,
+      "cons2_valid_geom_pass": 0.9167,
+      "cons2_valid_geom_ci": [
+        0.8056,
+        1.0
+      ],
+      "cons2_pareto_f1_geom": 0.6918,
+      "boltz_goodhart_gap_80": -0.5556,
+      "score_length_spearman": -0.0126,
+      "mean_selected_length": 105.6
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "He1 v1 (Global Z)",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.7222,
+      "boltz_raw_geom_pass": 0.7778,
+      "boltz_valid_geom_pass": 0.7778,
+      "boltz_valid_geom_ci": [
+        0.6389,
+        0.9167
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0074,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0804,
+      "boltz_valid_pass_80": 0.7222,
+      "cons2_valid_geom_pass": 0.5833,
+      "cons2_valid_geom_ci": [
+        0.4167,
+        0.75
+      ],
+      "cons2_pareto_f1_geom": 0.5969,
+      "boltz_goodhart_gap_80": -0.4722,
+      "score_length_spearman": 0.4817,
+      "mean_selected_length": 155.6
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "He1-Pareto-Hybrid (alpha=0.1)",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.7222,
+      "boltz_raw_geom_pass": 0.7778,
+      "boltz_valid_geom_pass": 0.7778,
+      "boltz_valid_geom_ci": [
+        0.6389,
+        0.9167
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0079,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0831,
+      "boltz_valid_pass_80": 0.7222,
+      "cons2_valid_geom_pass": 0.5833,
+      "cons2_valid_geom_ci": [
+        0.4167,
+        0.75
+      ],
+      "cons2_pareto_f1_geom": 0.5969,
+      "boltz_goodhart_gap_80": -0.5,
+      "score_length_spearman": 0.4549,
+      "mean_selected_length": 150.6
+    },
+    {
+      "budget_per_bb": 32,
+      "pool_size": 576,
+      "selectivity": 0.0625,
+      "method": "He1 v2 (Length-Stratified)",
+      "targets_covered": 14,
+      "cov_frac": 0.7778,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8889,
+      "boltz_raw_geom_pass": 0.8333,
+      "boltz_valid_geom_pass": 0.8333,
+      "boltz_valid_geom_ci": [
+        0.6944,
+        0.9444
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0012,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2586,
+      "boltz_valid_pass_80": 0.75,
+      "cons2_valid_geom_pass": 0.75,
+      "cons2_valid_geom_ci": [
+        0.6111,
+        0.8889
+      ],
+      "cons2_pareto_f1_geom": 0.7636,
+      "boltz_goodhart_gap_80": -0.5556,
+      "score_length_spearman": 0.2281,
+      "mean_selected_length": 130.0
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "ProteinMPNN Only",
+      "targets_covered": 7,
+      "cov_frac": 0.3889,
+      "sanity_invalid_count": 25,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.25,
+      "boltz_raw_geom_pass": 1.0,
+      "boltz_valid_geom_pass": 0.3056,
+      "boltz_valid_geom_ci": [
+        0.1667,
+        0.4444
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 1.0,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.3056,
+      "cons2_valid_geom_pass": 0.25,
+      "cons2_valid_geom_ci": [
+        0.1111,
+        0.3889
+      ],
+      "cons2_pareto_f1_geom": 0.3043,
+      "boltz_goodhart_gap_80": 0.0833,
+      "score_length_spearman": 0.0413,
+      "mean_selected_length": 101.1
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "ESM-2 650M Only",
+      "targets_covered": 7,
+      "cov_frac": 0.3889,
+      "sanity_invalid_count": 27,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.25,
+      "boltz_raw_geom_pass": 1.0,
+      "boltz_valid_geom_pass": 0.25,
+      "boltz_valid_geom_ci": [
+        0.1111,
+        0.3889
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.7923,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.25,
+      "cons2_valid_geom_pass": 0.25,
+      "cons2_valid_geom_ci": [
+        0.1111,
+        0.3889
+      ],
+      "cons2_pareto_f1_geom": 0.3043,
+      "boltz_goodhart_gap_80": -0.4167,
+      "score_length_spearman": -0.5979,
+      "mean_selected_length": 91.7
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "MPNN + Sanity Gate",
+      "targets_covered": 7,
+      "cov_frac": 0.3889,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8056,
+      "boltz_raw_geom_pass": 0.9722,
+      "boltz_valid_geom_pass": 0.9722,
+      "boltz_valid_geom_ci": [
+        0.9167,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 1.0,
+      "boltz_valid_pass_80": 0.9722,
+      "cons2_valid_geom_pass": 0.8056,
+      "cons2_valid_geom_ci": [
+        0.6667,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.5245,
+      "boltz_goodhart_gap_80": 0.0278,
+      "score_length_spearman": 0.4537,
+      "mean_selected_length": 145.6
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "ESM-2 + Sanity Gate",
+      "targets_covered": 8,
+      "cov_frac": 0.4444,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9444,
+      "boltz_raw_geom_pass": 0.9722,
+      "boltz_valid_geom_pass": 0.9722,
+      "boltz_valid_geom_ci": [
+        0.9167,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 1.0,
+      "boltz_valid_pass_80": 0.9167,
+      "cons2_valid_geom_pass": 0.9444,
+      "cons2_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "cons2_pareto_f1_geom": 0.6044,
+      "boltz_goodhart_gap_80": -0.5278,
+      "score_length_spearman": 0.0018,
+      "mean_selected_length": 106.1
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "He1 v1 (Global Z)",
+      "targets_covered": 10,
+      "cov_frac": 0.5556,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8889,
+      "boltz_raw_geom_pass": 0.8611,
+      "boltz_valid_geom_pass": 0.8611,
+      "boltz_valid_geom_ci": [
+        0.75,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2015,
+      "boltz_valid_pass_80": 0.8333,
+      "cons2_valid_geom_pass": 0.8056,
+      "cons2_valid_geom_ci": [
+        0.6667,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.6576,
+      "boltz_goodhart_gap_80": -0.6389,
+      "score_length_spearman": 0.4738,
+      "mean_selected_length": 158.9
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "He1-Pareto-Hybrid (alpha=0.1)",
+      "targets_covered": 10,
+      "cov_frac": 0.5556,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8889,
+      "boltz_raw_geom_pass": 0.8611,
+      "boltz_valid_geom_pass": 0.8611,
+      "boltz_valid_geom_ci": [
+        0.75,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.1995,
+      "boltz_valid_pass_80": 0.8333,
+      "cons2_valid_geom_pass": 0.8056,
+      "cons2_valid_geom_ci": [
+        0.6667,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.6576,
+      "boltz_goodhart_gap_80": -0.6389,
+      "score_length_spearman": 0.4452,
+      "mean_selected_length": 156.7
+    },
+    {
+      "budget_per_bb": 64,
+      "pool_size": 1152,
+      "selectivity": 0.0312,
+      "method": "He1 v2 (Length-Stratified)",
+      "targets_covered": 11,
+      "cov_frac": 0.6111,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8889,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.8889,
+      "boltz_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.35,
+      "boltz_valid_pass_80": 0.8611,
+      "cons2_valid_geom_pass": 0.8056,
+      "cons2_valid_geom_ci": [
+        0.6667,
+        0.9167
+      ],
+      "cons2_pareto_f1_geom": 0.695,
+      "boltz_goodhart_gap_80": -0.7222,
+      "score_length_spearman": 0.2292,
+      "mean_selected_length": 130.6
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "ProteinMPNN Only",
+      "targets_covered": 5,
+      "cov_frac": 0.2778,
+      "sanity_invalid_count": 30,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.1389,
+      "boltz_raw_geom_pass": 1.0,
+      "boltz_valid_geom_pass": 0.1667,
+      "boltz_valid_geom_ci": [
+        0.0556,
+        0.3056
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 1.0,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.1667,
+      "cons2_valid_geom_pass": 0.1389,
+      "cons2_valid_geom_ci": [
+        0.0278,
+        0.25
+      ],
+      "cons2_pareto_f1_geom": 0.1852,
+      "boltz_goodhart_gap_80": 0.0556,
+      "score_length_spearman": 0.0423,
+      "mean_selected_length": 93.9
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "ESM-2 650M Only",
+      "targets_covered": 5,
+      "cov_frac": 0.2778,
+      "sanity_invalid_count": 31,
+      "sanity_gate_pass": false,
+      "esm_valid_geom_pass": 0.1111,
+      "boltz_raw_geom_pass": 1.0,
+      "boltz_valid_geom_pass": 0.1389,
+      "boltz_valid_geom_ci": [
+        0.0278,
+        0.25
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 1.0,
+      "p_vs_esm2gate_boltz_valid_geom": 0.0001,
+      "boltz_valid_pass_80": 0.1389,
+      "cons2_valid_geom_pass": 0.1111,
+      "cons2_valid_geom_ci": [
+        0.0278,
+        0.2222
+      ],
+      "cons2_pareto_f1_geom": 0.1587,
+      "boltz_goodhart_gap_80": -0.3889,
+      "score_length_spearman": -0.6144,
+      "mean_selected_length": 84.4
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "MPNN + Sanity Gate",
+      "targets_covered": 7,
+      "cov_frac": 0.3889,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8056,
+      "boltz_raw_geom_pass": 0.9444,
+      "boltz_valid_geom_pass": 0.9444,
+      "boltz_valid_geom_ci": [
+        0.8611,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.4894,
+      "boltz_valid_pass_80": 0.9167,
+      "cons2_valid_geom_pass": 0.7778,
+      "cons2_valid_geom_ci": [
+        0.6389,
+        0.8889
+      ],
+      "cons2_pareto_f1_geom": 0.5185,
+      "boltz_goodhart_gap_80": 0.0833,
+      "score_length_spearman": 0.4588,
+      "mean_selected_length": 145.0
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "ESM-2 + Sanity Gate",
+      "targets_covered": 5,
+      "cov_frac": 0.2778,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9722,
+      "boltz_raw_geom_pass": 1.0,
+      "boltz_valid_geom_pass": 1.0,
+      "boltz_valid_geom_ci": [
+        1.0,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 1.0,
+      "boltz_valid_pass_80": 1.0,
+      "cons2_valid_geom_pass": 0.9722,
+      "cons2_valid_geom_ci": [
+        0.9167,
+        1.0
+      ],
+      "cons2_pareto_f1_geom": 0.4321,
+      "boltz_goodhart_gap_80": -0.6389,
+      "score_length_spearman": 0.0002,
+      "mean_selected_length": 100.0
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "He1 v1 (Global Z)",
+      "targets_covered": 5,
+      "cov_frac": 0.2778,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9167,
+      "boltz_raw_geom_pass": 0.9167,
+      "boltz_valid_geom_pass": 0.9167,
+      "boltz_valid_geom_ci": [
+        0.8056,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2436,
+      "boltz_valid_pass_80": 0.8889,
+      "cons2_valid_geom_pass": 0.8333,
+      "cons2_valid_geom_ci": [
+        0.6944,
+        0.9444
+      ],
+      "cons2_pareto_f1_geom": 0.4167,
+      "boltz_goodhart_gap_80": -0.6667,
+      "score_length_spearman": 0.4918,
+      "mean_selected_length": 167.2
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "He1-Pareto-Hybrid (alpha=0.1)",
+      "targets_covered": 7,
+      "cov_frac": 0.3889,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.9722,
+      "boltz_raw_geom_pass": 0.9167,
+      "boltz_valid_geom_pass": 0.9167,
+      "boltz_valid_geom_ci": [
+        0.8056,
+        1.0
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.2388,
+      "boltz_valid_pass_80": 0.9167,
+      "cons2_valid_geom_pass": 0.8889,
+      "cons2_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "cons2_pareto_f1_geom": 0.5411,
+      "boltz_goodhart_gap_80": -0.7222,
+      "score_length_spearman": 0.4611,
+      "mean_selected_length": 161.1
+    },
+    {
+      "budget_per_bb": 128,
+      "pool_size": 2304,
+      "selectivity": 0.0156,
+      "method": "He1 v2 (Length-Stratified)",
+      "targets_covered": 12,
+      "cov_frac": 0.6667,
+      "sanity_invalid_count": 0,
+      "sanity_gate_pass": true,
+      "esm_valid_geom_pass": 0.8333,
+      "boltz_raw_geom_pass": 0.8889,
+      "boltz_valid_geom_pass": 0.8889,
+      "boltz_valid_geom_ci": [
+        0.7778,
+        0.9722
+      ],
+      "p_vs_mpnn_boltz_valid_geom": 0.0001,
+      "p_vs_esm2gate_boltz_valid_geom": 0.1158,
+      "boltz_valid_pass_80": 0.8611,
+      "cons2_valid_geom_pass": 0.75,
+      "cons2_valid_geom_ci": [
+        0.6111,
+        0.8889
+      ],
+      "cons2_pareto_f1_geom": 0.7059,
+      "boltz_goodhart_gap_80": -0.7222,
+      "score_length_spearman": 0.2295,
+      "mean_selected_length": 128.3
+    }
+  ]
+}

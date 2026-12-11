@@ -1,0 +1,33 @@
+{
+  "gate": "G07",
+  "eq1_logit_probit": {
+    "derivative": "-500/(851*u*(u - 1))",
+    "strictly_monotone_on_0_1": true,
+    "odd_symmetry_z_u_plus_z_1_minus_u": 0
+  },
+  "h1_variant_triage": {
+    "formula": "1.00*mu - 0.65*Delta",
+    "dJ_dmu": 1.0,
+    "dJ_dDelta": -0.65
+  },
+  "eq2_spectral_bounds_verified": true,
+  "svd_subspace_checks": {
+    "gen_64x64": {
+      "rank": 64,
+      "random_S_spec": 0.8759,
+      "random_A": 0.059,
+      "rank1_A": 1.0
+    },
+    "megascale_50x64": {
+      "rank": 50,
+      "random_S_spec": 0.9021,
+      "random_A": 0.0612,
+      "rank1_A": 1.0
+    }
+  },
+  "logL_residualizer_orthogonality": {
+    "max_abs_corr_after_resid": -7.44434020158284e-15,
+    "verified": true
+  },
+  "status": "passed"
+}

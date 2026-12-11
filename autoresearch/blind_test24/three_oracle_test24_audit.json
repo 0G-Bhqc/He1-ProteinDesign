@@ -1,0 +1,135 @@
+{
+  "num_common_3oracle": 205,
+  "cross_oracle_spearman_3x3": {
+    "labels": [
+      "ESMFold",
+      "Boltz-1",
+      "Chai-1"
+    ],
+    "scTM": [
+      [
+        1.0,
+        0.7789,
+        0.7451
+      ],
+      [
+        0.7789,
+        1.0,
+        0.8089
+      ],
+      [
+        0.7451,
+        0.8089,
+        1.0
+      ]
+    ],
+    "scRMSD": [
+      [
+        1.0,
+        0.7014,
+        0.6774
+      ],
+      [
+        0.7014,
+        1.0,
+        0.7317
+      ],
+      [
+        0.6774,
+        0.7317,
+        1.0
+      ]
+    ],
+    "pLDDT": [
+      [
+        1.0,
+        0.2628,
+        0.6623
+      ],
+      [
+        0.2628,
+        1.0,
+        0.2308
+      ],
+      [
+        0.6623,
+        0.2308,
+        1.0
+      ]
+    ]
+  },
+  "methods": [
+    {
+      "method": "ProteinMPNN Only",
+      "n_eval_3oracle": 96,
+      "targets_covered": 13,
+      "chai1_pass_80": 0.9792,
+      "chai1_pass_85": 0.9792,
+      "chai1_mean_scTM": 0.9656,
+      "chai1_mean_pLDDT": 94.77,
+      "consensus_3oracle_pass_75": 0.9271,
+      "consensus_3oracle_pass_80": 0.5208,
+      "p_two_sided_vs_mpnn_cons80": 1.0
+    },
+    {
+      "method": "He1 v1 (Global Z)",
+      "n_eval_3oracle": 96,
+      "targets_covered": 17,
+      "chai1_pass_80": 0.8646,
+      "chai1_pass_85": 0.8646,
+      "chai1_mean_scTM": 0.9471,
+      "chai1_mean_pLDDT": 93.83,
+      "consensus_3oracle_pass_75": 0.8542,
+      "consensus_3oracle_pass_80": 0.625,
+      "p_two_sided_vs_mpnn_cons80": 0.1646
+    },
+    {
+      "method": "He1-Pareto-Hybrid (Dev Frozen)",
+      "n_eval_3oracle": 96,
+      "targets_covered": 18,
+      "chai1_pass_80": 0.8333,
+      "chai1_pass_85": 0.8333,
+      "chai1_mean_scTM": 0.9403,
+      "chai1_mean_pLDDT": 93.62,
+      "consensus_3oracle_pass_75": 0.8125,
+      "consensus_3oracle_pass_80": 0.5938,
+      "p_two_sided_vs_mpnn_cons80": 0.3486
+    },
+    {
+      "method": "He1-Pareto-Cap (Dev Frozen)",
+      "n_eval_3oracle": 96,
+      "targets_covered": 18,
+      "chai1_pass_80": 0.8021,
+      "chai1_pass_85": 0.8021,
+      "chai1_mean_scTM": 0.9351,
+      "chai1_mean_pLDDT": 93.32,
+      "consensus_3oracle_pass_75": 0.7396,
+      "consensus_3oracle_pass_80": 0.4792,
+      "p_two_sided_vs_mpnn_cons80": 0.615
+    },
+    {
+      "method": "He1-Pareto-Resid (Dev Frozen)",
+      "n_eval_3oracle": 96,
+      "targets_covered": 16,
+      "chai1_pass_80": 0.8333,
+      "chai1_pass_85": 0.8333,
+      "chai1_mean_scTM": 0.9267,
+      "chai1_mean_pLDDT": 93.18,
+      "consensus_3oracle_pass_75": 0.8021,
+      "consensus_3oracle_pass_80": 0.5521,
+      "p_two_sided_vs_mpnn_cons80": 0.7232
+    },
+    {
+      "method": "He1 v2 (Length-Stratified)",
+      "n_eval_3oracle": 96,
+      "targets_covered": 21,
+      "chai1_pass_80": 0.7708,
+      "chai1_pass_85": 0.7708,
+      "chai1_mean_scTM": 0.906,
+      "chai1_mean_pLDDT": 92.45,
+      "consensus_3oracle_pass_75": 0.6667,
+      "consensus_3oracle_pass_80": 0.4271,
+      "p_two_sided_vs_mpnn_cons80": 0.22
+    }
+  ]
+}

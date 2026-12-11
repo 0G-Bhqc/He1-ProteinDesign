@@ -1,0 +1,6 @@
+exp_id	timestamp	metric	best_metric	elapsed_s	status	hypothesis
+exp_000	2026-12-02T05:20:39Z	0.387292	0.387292	0.07	IMPROVED	exp_000: Un-tuned He1 baseline (raw spec_ent & aniso)
+exp_001	2026-12-02T05:21:01Z	0.420625	0.420625	0.08	IMPROVED	exp_001: Scale-matched Z-score normalization of spec_entropy & anisotropy
+exp_002	2026-12-02T05:21:21Z	0.433333	0.433333	0.1	IMPROVED	exp_002: Spectral-dominant + symmetric epistemic disagreement rebalancing
+exp_003	2026-12-02T05:21:45Z	0.433333	0.433333	0.1	REVERTED	exp_003: Add effective spectral rank (participation ratio) composite
+exp_004	2026-12-02T05:22:15Z	0.416667	0.433333	0.08	REVERTED	exp_004: Asymmetric one-sided disagreement ablation (z_struct - z_seq)+
