@@ -80,19 +80,22 @@ def verify_math_invariants() -> None:
 def run_reproduction_scripts() -> None:
     subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "cluster_bootstrap_sensitivity.py")], check=True, cwd=REPO_ROOT)
     subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "build_figures.py")], check=True, cwd=REPO_ROOT)
-    for fig in [
-        "fig2_ablation_evolution.png",
-        "fig2_ablation_evolution.pdf",
-        "fig6_tts_scaling.png",
-        "fig6_tts_scaling.pdf",
-        "fig7_megascale_wetlab.png",
-        "fig7_megascale_wetlab.pdf",
+    for stem in [
+        "fig1_discovery_goodhart",
+        "fig2_ablation_evolution",
+        "fig3_pareto_frontier",
+        "fig4_three_oracle_blind24",
+        "fig5_rfdiffusion_two_oracle",
+        "fig6_tts_scaling",
+        "fig7_megascale_wetlab",
+        "figS1_threshold_sensitivity",
     ]:
-        p = REPO_ROOT / "figures" / fig
-        assert p.exists() and p.stat().st_size > 0, f"Missing generated figure: {p}"
+        for ext in (".png", ".pdf"):
+            p = REPO_ROOT / "figures" / f"{stem}{ext}"
+            assert p.exists() and p.stat().st_size > 0, f"Missing generated figure: {p}"
     out_json = REPO_ROOT / "results" / "cluster_bootstrap_audit.json"
     assert out_json.exists() and out_json.stat().st_size > 0
-    print("[PASS] cluster_bootstrap_sensitivity.py and build_figures.py reproduced cleanly.")
+    print("[PASS] cluster_bootstrap_sensitivity.py and build_figures.py reproduced cleanly (all 8 PNG+PDF pairs).")
 
 
 def main() -> int:

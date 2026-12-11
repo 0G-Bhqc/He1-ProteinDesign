@@ -2,7 +2,7 @@
 
 Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pre-registration lock, statistical sensitivity audits, and figure generation scripts for **"Mitigating Goodhart's Law in Test-Time Protein Design via Rank-Calibrated Epistemic Consensus and Spectral-Geometric Guardrails"**.
 
-> **Archival Status**: Live public release `v1.0.0` (MIT License). Permanent Zenodo archival DOI snapshot will be minted from GitHub release `v1.0.0` upon publication.
+> **Archival Status**: Live public release `v1.0.1` (MIT License). Permanent Zenodo archival DOI snapshot will be minted from GitHub release `v1.0.1` upon publication.
 
 ---
 
@@ -22,8 +22,12 @@ Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pr
 .
 ├── autoresearch/
 │   ├── train_or_eval.py                          # Base He1 scoring, logit-probit calibration, sanity gate
+│   ├── dev_bench_npu_real_v2/                    # Real Ascend 910B3 pilot v2_120 (N=120) npz & meta
+│   ├── dev_bench_npu_v3_clean/                   # Real Ascend 910B3 dev v3_clean (N=96) npz & meta
 │   ├── real_npu_experiment/                      # Pilot v2_120 (N=120), Pareto dev freeze, wet-lab triage
 │   │   ├── train_or_eval_real.py
+│   │   ├── eval_he1_v2_length_stratified.py      # Length-stratified He1 v2 calibration audit
+│   │   ├── pooled_sensitivity_analysis.py        # Pooled-11 LOBO & sensitivity audit
 │   │   ├── pareto_hybrid_analysis.py             # Pooled Unique-11 dev sweep + Blind-24 zero-shot audit
 │   │   ├── statistical_ablation_audit.py         # Paired bootstrap & LOBO CV audit
 │   │   ├── analyze_megascale_wetlab.py           # Tsuboyama et al. (2023) Cohort 1 & Cohort 2 evaluation
@@ -31,15 +35,17 @@ Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pr
 │   ├── blind_test24/
 │   │   ├── preregistration_lock.json             # 54-entry cryptographic SHA-256 pre-registration lock
 │   │   ├── test24_blind_npu/                     # Locked Blind-24 inputs & cached ESMFold metrics
-│   │   └── *metrics.json, *audit.json            # Boltz-1 MSA (N=205), Chai-1 (N=205), 3-oracle audits
+│   │   └── *metrics.json, *audit.json            # Boltz-1 MSA (N=187 & N=205), Chai-1 (N=205), 3-oracle audits
 │   ├── rfdiffusion_ablation_k60/                 # Unconditional RFdiffusion (K=60, N=960, N_union=698)
 │   ├── tts_scaling_ablation/                     # Test-time compute scaling B=8..128 (N=2,304, N_union=433)
 │   └── megascale_wetlab_audit/                   # Mega-Scale proteolysis Cohort 1 (N=1,440) & Cohort 2 (N=339)
 ├── shared_infra/
-│   ├── clean_post2023_monomers/                  # Locked natural testbed structures
-│   ├── foldbench_post2023_clean/                 # Locked FoldBench monomer structures
+│   ├── foldbench_post2023_clean/                 # Locked Blind-24 monomer structures (24 backbones)
+│   ├── run_hidevlab_test24_blind.py              # Locked Blind-24 ProteinMPNN + ESM-2 + ESMFold pipeline
 │   ├── run_hidevlab_v2_real_pipeline.py          # ProteinMPNN + ESM-2 (64x64) + ESMFold scoring pipeline
 │   └── colab_run_megascale_wetlab.py             # Mega-Scale ProteinMPNN + ESM-2 (L_i x 64) GPU pipeline
+├── figures/
+│   └── fig1..fig7, figS1 (*.png, *.pdf)          # Deterministically regenerated manuscript figures (8 pairs)
 ├── scripts/
 │   ├── verify_reproducibility.py                 # One-command lock + math + bootstrap + figure check
 │   ├── cluster_bootstrap_sensitivity.py          # Cluster bootstrap, Holm-Bonferroni, & Unseen-20 sensitivity
@@ -68,7 +74,7 @@ Running `scripts/verify_reproducibility.py` checks:
 - **54/54 SHA-256 match** against `autoresearch/blind_test24/preregistration_lock.json`
 - **Symbolic & numerical invariants** (SymPy derivative/odd symmetry of Eq. 1, `1.00*mu - 0.65*Delta`, 64-channel SVD `[0, 1]` bounds, and $\log L_i$ OLS residual orthogonality)
 - **Full cluster-bootstrap & Holm–Bonferroni sensitivity regeneration** (`results/cluster_bootstrap_audit.json`, `seed=42`)
-- **Publication figure regeneration** (`figures/fig2_ablation_evolution.{png,pdf}`, `figures/fig6_tts_scaling.{png,pdf}`, `figures/fig7_megascale_wetlab.{png,pdf}`)
+- **Publication figure regeneration** (all 8 main & supplementary figures: `figures/fig1_discovery_goodhart.{png,pdf}`, `fig2_ablation_evolution.{png,pdf}`, `fig3_pareto_frontier.{png,pdf}`, `fig4_three_oracle_blind24.{png,pdf}`, `fig5_rfdiffusion_two_oracle.{png,pdf}`, `fig6_tts_scaling.{png,pdf}`, `fig7_megascale_wetlab.{png,pdf}`, `figS1_threshold_sensitivity.{png,pdf}`)
 
 ---
 

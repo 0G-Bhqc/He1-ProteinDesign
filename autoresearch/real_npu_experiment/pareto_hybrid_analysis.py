@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 1: Paper 1 (NeurIPS 2027) Coverage-Foldability Pareto Hybrid Scoring Analysis.
+Step 1: Paper 1 (He1, Communications Biology) Coverage-Foldability Pareto Hybrid Scoring Analysis.
 
 Strictly selects hyperparameters on Dev (`Pooled Unique-11`, N=156, Top-39, 11-fold LOBO CV)
 and evaluates zero-shot on Locked Blind-24 (`test24_blind_npu`, N=384 ESMFold Top-96 +
@@ -684,7 +684,7 @@ def main() -> int:
     (out_dir / "pareto_hybrid_audit.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     md: List[str] = [
-        "# Paper 1 (NeurIPS 2027) Coverage–Foldability Pareto Hybrid Audit",
+        "# Paper 1 (He1, Communications Biology) Coverage–Foldability Pareto Hybrid Audit",
         "",
         "## 1. Dev (`Pooled Unique-11`, N=156, Top-39, 11-Fold LOBO) Frozen Operating Points",
         "",
