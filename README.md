@@ -1,8 +1,8 @@
 # He1: Mitigating Goodhart's Law in Test-Time Protein Design
 
-Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pre-registration lock, statistical sensitivity audits, and figure generation scripts for **"Mitigating Goodhart's Law in Test-Time Protein Design via Rank-Calibrated Epistemic Consensus and Spectral-Geometric Guardrails"**.
+Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pre-registration lock, statistical sensitivity audits, and figure generation scripts for **"Rank-calibrated epistemic consensus and spectral guardrails mitigate Goodhart's Law in protein design"**.
 
-> **Archival Status**: Live public release `v1.0.1` (MIT License). Permanent Zenodo archival DOI snapshot will be minted from GitHub release `v1.0.1` upon publication.
+> **Archival Status**: Live public release `v1.0.2` (MIT License). Permanent Zenodo archival DOI snapshot will be minted from GitHub release `v1.0.2` upon publication.
 
 ---
 

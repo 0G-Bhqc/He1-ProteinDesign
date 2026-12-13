@@ -46,19 +46,38 @@ C_DARK = "#1F2937"
 def configure_style() -> None:
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
+        "mathtext.fontset": "dejavusans",
         "font.size": 8.6,
-        "axes.titlesize": 9.4,
-        "axes.titleweight": "bold",
+        "axes.titlesize": 8.8,
+        "axes.titleweight": "normal",
         "axes.labelsize": 8.5,
         "xtick.labelsize": 7.6,
         "ytick.labelsize": 7.6,
         "legend.fontsize": 7.1,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.linewidth": 0.9,
+        "axes.linewidth": 0.75,
+        "xtick.major.width": 0.75,
+        "ytick.major.width": 0.75,
+        "xtick.major.size": 3.2,
+        "ytick.major.size": 3.2,
         "figure.dpi": 300,
         "savefig.dpi": 300,
     })
+
+
+def add_panel_label(ax: plt.Axes, letter: str, x: float = -0.14, y: float = 1.07) -> None:
+    ax.text(
+        x,
+        y,
+        letter,
+        transform=ax.transAxes,
+        fontsize=11.0,
+        fontweight="bold",
+        va="bottom",
+        ha="left",
+        color=C_DARK,
+    )
 
 
 def save_fig_pair(fig: plt.Figure, fig_dir: Path, stem: str) -> None:
@@ -111,7 +130,7 @@ def build_fig1_discovery(fig_dir: Path) -> None:
 
     configure_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.65))
-    fig.subplots_adjust(wspace=0.40, left=0.065, right=0.97, top=0.83, bottom=0.16)
+    fig.subplots_adjust(wspace=0.56, left=0.065, right=0.98, top=0.88, bottom=0.17)
 
     # Panel a: Empirical Goodhart inversion across sampling temperature
     x = np.arange(len(temp_vals))
@@ -127,14 +146,15 @@ def build_fig1_discovery(fig_dir: Path) -> None:
         label="ESMFold Pass@80 (%)",
     )
     ax1.set_ylabel("Real ESMFold Pass@80 (%)", color=C_BLUE)
-    ax1.set_ylim(0, 62)
+    ax1.set_ylim(0, 64)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([f"T = {t:.2f}\n(n=40)" for t in temp_vals])
+    ax1.set_xticklabels([f"T = {t:.2f}\n(n = 40)" for t in temp_vals])
     ax1.grid(axis="y", linestyle=":", alpha=0.35)
-    ax1.set_title("a. Empirical Goodhart Inversion Across Sampling T")
+    add_panel_label(ax1, "a", x=-0.16, y=1.06)
+    ax1.set_title("Goodhart inversion across sampling temperature", pad=8)
 
     for idx_b, (b, v, se) in enumerate(zip(bars, pass_rates, pass_se)):
-        y_off = 1.4 if idx_b != 1 else 2.2
+        y_off = 1.4 if idx_b != 1 else 1.5
         ax1.text(
             b.get_x() + b.get_width() / 2,
             v + se + y_off,
@@ -158,21 +178,21 @@ def build_fig1_discovery(fig_dir: Path) -> None:
         linewidth=2.0,
         capsize=3.8,
         color=C_ORANGE,
-        label="ProteinMPNN Log-Lik (s_struct)",
+        label=r"ProteinMPNN log-likelihood ($s_{\mathrm{struct}}$)",
     )
-    ax1_r.set_ylabel("ProteinMPNN Proxy Score (log-lik, ↑)", color=C_ORANGE)
+    ax1_r.set_ylabel(r"ProteinMPNN score ($s_{\mathrm{struct}}$)", color=C_ORANGE)
     ax1_r.set_ylim(-1.08, -0.82)
     for idx_pt, (xi, ym, yse) in enumerate(zip(x + 0.17, mpnn_means, mpnn_se)):
         if idx_pt == 0:
-            ax1_r.text(xi + 0.05, ym - 0.005, f"{ym:.3f}", ha="left", va="top", fontsize=7.8, color=C_ORANGE, fontweight="bold")
+            ax1_r.text(xi + 0.05, ym - 0.006, f"{ym:.3f}", ha="left", va="top", fontsize=7.8, color=C_ORANGE, fontweight="bold")
         else:
-            ax1_r.text(xi + 0.04, ym + yse + 0.004, f"{ym:.3f}", ha="left", va="bottom", fontsize=7.8, color=C_ORANGE, fontweight="bold")
+            ax1_r.text(xi + 0.05, ym + yse + 0.004, f"{ym:.3f}", ha="left", va="bottom", fontsize=7.8, color=C_ORANGE, fontweight="bold")
 
     ax1.annotate(
-        "Goodhart peak:\nhighest MPNN,\nlower fold pass!",
-        xy=(0.20, 45.0),
-        xytext=(1.32, 51.5),
-        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.2),
+        "Goodhart peak:\nhighest proxy score,\nlower foldability",
+        xy=(0.22, 46.8),
+        xytext=(1.18, 54.0),
+        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.2, connectionstyle="arc3,rad=0.10"),
         fontsize=7.6,
         color=C_DARK,
         bbox=dict(boxstyle="round,pad=0.25", fc="#FFF7ED", ec=C_ORANGE, lw=0.8),
@@ -180,17 +200,17 @@ def build_fig1_discovery(fig_dir: Path) -> None:
 
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1_r.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, loc="lower left", frameon=True, framealpha=0.94, fontsize=7.3)
+    ax1.legend(h1 + h2, l1 + l2, loc="lower left", frameon=True, framealpha=0.94, fontsize=7.1)
 
     # Panel b: Length-controlled partial Spearman rho
     corrs = audit["partial_correlations"]
     labels = [
-        "ProteinMPNN\n(s_struct)",
-        "ESM-2 650M\n(s_seq)",
-        "Seq Shannon\nEntropy",
-        "He1 Epistemic\n(-|zs - zq|)",
-        "H6 Spectral\nEntropy",
-        "H6 Negative\nAnisotropy",
+        "ProteinMPNN\n" + r"($s_{\mathrm{struct}}$)",
+        "ESM-2 650M\n" + r"($s_{\mathrm{seq}}$)",
+        "Sequence Shannon\nentropy",
+        "H1 epistemic\n" + r"($-|z_{\mathrm{struct}} - z_{\mathrm{seq}}|$)",
+        "H6 spectral\n" + r"entropy ($S_{\mathrm{spec}}$)",
+        "H6 negative\n" + r"anisotropy ($-A$)",
     ]
     order_map = {
         "ProteinMPNN (s_struct)": 0,
@@ -206,27 +226,22 @@ def build_fig1_discovery(fig_dir: Path) -> None:
 
     y = np.arange(len(labels))
     h = 0.36
-    b1 = ax2.barh(y + h / 2, p_sctm, height=h, color=C_GREEN, edgecolor=C_DARK, linewidth=0.7, label="Partial rho vs. scTM | L")
-    b2 = ax2.barh(y - h / 2, p_plddt, height=h, color=C_SKY, edgecolor=C_DARK, linewidth=0.7, label="Partial rho vs. pLDDT | L")
+    b1 = ax2.barh(y + h / 2, p_sctm, height=h, color=C_GREEN, edgecolor=C_DARK, linewidth=0.7, label=r"Partial $\rho$ vs. scTM $|$ $L$")
+    b2 = ax2.barh(y - h / 2, p_plddt, height=h, color=C_SKY, edgecolor=C_DARK, linewidth=0.7, label=r"Partial $\rho$ vs. pLDDT $|$ $L$")
     ax2.axvline(0.0, color=C_DARK, linewidth=0.9)
     ax2.set_yticks(y)
     ax2.set_yticklabels(labels)
     ax2.set_xlim(-0.04, 0.65)
-    ax2.set_xlabel("Length-Controlled Partial Spearman rho (N = 120)")
+    ax2.set_xlabel(r"Length-controlled partial Spearman $\rho$ ($N = 120$)")
     ax2.grid(axis="x", linestyle=":", alpha=0.35)
-    ax2.set_title("b. Length-Controlled Signal Validity on Real Designs")
+    add_panel_label(ax2, "b", x=-0.24, y=1.06)
+    ax2.set_title("Length-controlled predictor validity", pad=8)
     ax2.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.3)
 
     for bar in list(b1) + list(b2):
         w = bar.get_width()
         ax2.text(w + 0.012, bar.get_y() + bar.get_height() / 2, f"{w:+.2f}", va="center", ha="left", fontsize=7.6, color=C_DARK)
 
-    fig.suptitle(
-        "Ascend 910B3 Real-Model Discovery (10 Post-2023 PDBs × 120 ProteinMPNN+ESM-2+ESMFold Designs)",
-        fontsize=10.8,
-        fontweight="bold",
-        y=0.96,
-    )
     save_fig_pair(fig, fig_dir, "fig1_discovery_goodhart")
 
 
@@ -247,7 +262,7 @@ def build_fig2_ablation(fig_dir: Path) -> None:
         "Uncal. Mean",
         "H1 Only",
         "H6 Only",
-        "He1 v1 (Ours)",
+        "He1 v1",
     ]
     pass_pct = [r["top30_pass"] * 100.0 for r in rows]
     err_lo = [(r["top30_pass"] - r["top30_ci_lo"]) * 100.0 for r in rows]
@@ -257,7 +272,7 @@ def build_fig2_ablation(fig_dir: Path) -> None:
 
     configure_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.7))
-    fig.subplots_adjust(wspace=0.28, left=0.065, right=0.98, top=0.84, bottom=0.19)
+    fig.subplots_adjust(wspace=0.28, left=0.07, right=0.98, top=0.88, bottom=0.20)
 
     x = np.arange(len(rows))
     bars = ax1.bar(
@@ -275,7 +290,8 @@ def build_fig2_ablation(fig_dir: Path) -> None:
     ax1.set_ylabel("Global Top-30 ESMFold Pass@80 (%)")
     ax1.set_ylim(0, 99)
     ax1.grid(axis="y", linestyle=":", alpha=0.35)
-    ax1.set_title("a. Ablation: Top-30 Pass Rate (95% Bootstrap CI)")
+    add_panel_label(ax1, "a", x=-0.12, y=1.06)
+    ax1.set_title("Pilot ablation (Top-30 Pass@80, 95% bootstrap CI)", pad=8)
 
     for i, (b, pct, hi, g) in enumerate(zip(bars, pass_pct, err_hi, ggap)):
         tag = "*" if i == len(rows) - 1 else ""
@@ -291,7 +307,7 @@ def build_fig2_ablation(fig_dir: Path) -> None:
         )
 
     ax1.annotate(
-        f"vs. MPNN Only: +26.7 pp\n(two-sided p = {he1_p2:.4f})\n10-Fold LOBO = 56.7%",
+        f"vs. MPNN Only: +26.7 pp\n(two-sided $P = {he1_p2:.4f}$)\n10-fold LOBO = 56.7%",
         xy=(5.40, 84.0),
         xytext=(0.10, 84.0),
         va="center",
@@ -345,20 +361,15 @@ def build_fig2_ablation(fig_dir: Path) -> None:
 
     ax2.set_xticks(xi)
     ax2.set_xticklabels(
-        ["exp_000\nBaseline", "exp_001\nZ-Norm H6", "exp_002\nRebalance", "exp_003\n+PartRatio", "exp_004\nAsym Abl."]
+        ["Step 0\nBaseline", "Step 1\nZ-norm H6", "Step 2\nRebalance", "Step 3\n+PartRatio", "Step 4\nAsym. abl."]
     )
     ax2.set_ylabel("Composite Metric (Top-4 + Top-30)")
     ax2.set_ylim(0.375, 0.454)
     ax2.grid(axis="y", linestyle=":", alpha=0.35)
-    ax2.set_title("b. Automated Keep/Revert Evolution Trajectory")
+    add_panel_label(ax2, "b", x=-0.14, y=1.06)
+    ax2.set_title("Keep/revert evolution trajectory", pad=8)
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92)
 
-    fig.suptitle(
-        "He1 Pilot Ablation, Two-Sided Bootstrap Significance, & Autoresearch Evolution (v2_120)",
-        fontsize=11.0,
-        fontweight="bold",
-        y=0.96,
-    )
     save_fig_pair(fig, fig_dir, "fig2_ablation_evolution")
 
 
@@ -369,11 +380,12 @@ def build_fig3_pareto(fig_dir: Path) -> None:
 
     configure_style()
     fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.25))
-    fig.subplots_adjust(wspace=0.28, left=0.055, right=0.988, top=0.86, bottom=0.22)
+    fig.subplots_adjust(wspace=0.30, left=0.06, right=0.988, top=0.84, bottom=0.21)
 
     def _plot_panel(
         ax: plt.Axes,
         rows: List[Dict[str, Any]],
+        panel_letter: str,
         title: str,
         xlabel: str,
         offsets: Dict[str, Tuple[int, int, str]],
@@ -389,7 +401,7 @@ def build_fig3_pareto(fig_dir: Path) -> None:
             ax.plot(
                 [r["targets_covered"] for r in hyb],
                 [r["pass_80"] * 100.0 for r in hyb],
-                "-o", color=C_SKY, linewidth=1.4, markersize=3.8, label="He1-Hybrid (a 0->1)", zorder=3,
+                "-o", color=C_SKY, linewidth=1.4, markersize=3.8, label=r"He1-Hybrid ($\alpha \in [0, 1]$)", zorder=3,
             )
         if res:
             ax.scatter(
@@ -401,7 +413,7 @@ def build_fig3_pareto(fig_dir: Path) -> None:
             ax.plot(
                 [r["targets_covered"] for r in cap],
                 [r["pass_80"] * 100.0 for r in cap],
-                "--s", color=C_GREEN, linewidth=1.4, markersize=4.2, label="He1-v1-Cap (m)", zorder=5,
+                "--s", color=C_GREEN, linewidth=1.4, markersize=4.2, label=r"He1-v1-Cap ($m$)", zorder=5,
             )
         for r in base_m:
             if not r["gate"]:
@@ -427,7 +439,11 @@ def build_fig3_pareto(fig_dir: Path) -> None:
             if m not in offsets:
                 continue
             dx, dy, ha = offsets[m]
-            lbl = m.replace("He1-", "").replace(" (Global Z)", "").replace("alpha=", "a=")
+            lbl = m.replace("He1-", "").replace(" (Global Z)", "")
+            if "alpha=" in lbl:
+                lbl = lbl.replace("alpha=", r"$\alpha$=")
+            if "(m=" in lbl:
+                lbl = lbl.replace("(m=", r"($m$=")
             ax.annotate(
                 lbl,
                 (r["targets_covered"], r["pass_80"] * 100.0),
@@ -442,13 +458,14 @@ def build_fig3_pareto(fig_dir: Path) -> None:
             )
         ax.set_xlim(*xlim)
         ax.set_ylim(*ylim)
-        ax.set_title(title, pad=6)
+        add_panel_label(ax, panel_letter, x=-0.16, y=1.06)
+        ax.set_title(title, pad=8)
         ax.set_xlabel(xlabel)
         ax.set_ylabel("ESMFold Pass@80 (%)")
         ax.grid(True, linestyle="--", alpha=0.3)
 
-    # Panel a: Place Hybrid(a=0.8) cleanly in empty right whitespace of (11, 33.33),
-    # completely clear of He1-Resid(alpha=0.50) diamond at (10, 30.77) and Hybrid(a=0.5) at (10, 35.90).
+    # Panel a: Place Hybrid(alpha=0.8) cleanly in empty right whitespace of (11, 33.33),
+    # completely clear of He1-Resid(alpha=0.50) diamond at (10, 30.77) and Hybrid(alpha=0.5) at (10, 35.90).
     dev_offsets = {
         "He1-Hybrid(alpha=0.1)": (5, 3, "left"),
         "He1-Hybrid(alpha=0.4)": (5, 3, "left"),
@@ -458,10 +475,11 @@ def build_fig3_pareto(fig_dir: Path) -> None:
     _plot_panel(
         axes[0],
         dev_rows,
-        "a. Dev Pooled-11 LOBO (N=156)",
-        "Targets Covered (/11)",
+        "a",
+        "Dev Pooled-11 LOBO (N = 156)",
+        "Targets covered (/11)",
         dev_offsets,
-        xlim=(5.5, 12.6),
+        xlim=(5.5, 12.8),
         ylim=(23.0, 56.5),
     )
 
@@ -474,8 +492,9 @@ def build_fig3_pareto(fig_dir: Path) -> None:
     _plot_panel(
         axes[1],
         blind_rows,
-        "b. Blind-24 Zero-Shot (N=384)",
-        "Targets Covered (/24)",
+        "b",
+        "Blind-24 zero-shot (N = 384)",
+        "Targets covered (/24)",
         blind_offsets,
         xlim=(12.3, 21.9),
         ylim=(46.2, 70.8),
@@ -505,7 +524,8 @@ def build_fig3_pareto(fig_dir: Path) -> None:
     axes[2].set_xticklabels(short, rotation=16, ha="right", fontsize=7.5)
     axes[2].set_ylim(0, 114)
     axes[2].set_ylabel("Percentage (%)")
-    axes[2].set_title("c. Dev-Frozen on Blind-24", pad=6)
+    add_panel_label(axes[2], "c", x=-0.16, y=1.06)
+    axes[2].set_title("Dev-frozen transfer on Blind-24", pad=8)
     axes[2].legend(loc="upper right", fontsize=6.4, frameon=True, edgecolor="#E5E7EB", ncol=2)
     axes[2].grid(axis="y", linestyle="--", alpha=0.3)
 
@@ -516,7 +536,7 @@ def build_fig4_three_oracle(fig_dir: Path) -> None:
     report = json.loads((REPO_ROOT / "autoresearch" / "blind_test24" / "three_oracle_test24_audit.json").read_text(encoding="utf-8"))
     configure_style()
     fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.25))
-    fig.subplots_adjust(wspace=0.33, left=0.055, right=0.955, top=0.86, bottom=0.24)
+    fig.subplots_adjust(wspace=0.35, left=0.06, right=0.955, top=0.84, bottom=0.23)
 
     rows = report["methods"]
     names = [
@@ -541,8 +561,9 @@ def build_fig4_three_oracle(fig_dir: Path) -> None:
     axes[0].set_xticklabels(names, rotation=20, ha="right", fontsize=7.3)
     # Extra vertical headroom prevents legend box from clipping Resid* (83.3)
     axes[0].set_ylim(0, 126)
-    axes[0].set_ylabel("Pass Rate (%)")
-    axes[0].set_title("a. Chai-1 & 3-Oracle Cons@80 (N=205)", pad=6)
+    axes[0].set_ylabel("Pass rate (%)")
+    add_panel_label(axes[0], "a", x=-0.16, y=1.06)
+    axes[0].set_title("Chai-1 and 3-oracle consensus (N = 205)", pad=8)
     axes[0].legend(loc="upper right", ncol=2, fontsize=6.1, frameon=True, edgecolor="#E5E7EB")
     axes[0].grid(axis="y", linestyle="--", alpha=0.3)
 
@@ -573,9 +594,10 @@ def build_fig4_three_oracle(fig_dir: Path) -> None:
         )
     axes[1].set_xlim(12.2, 22.0)
     axes[1].set_ylim(40.0, 66.5)
-    axes[1].set_xlabel("Targets Covered (/24)")
+    axes[1].set_xlabel("Targets covered (/24)")
     axes[1].set_ylabel("3-Oracle Cons Pass@80 (%)")
-    axes[1].set_title("b. 3-Oracle Coverage-Foldability", pad=6)
+    add_panel_label(axes[1], "b", x=-0.16, y=1.06)
+    axes[1].set_title("3-oracle coverage–foldability", pad=8)
     axes[1].grid(True, linestyle="--", alpha=0.3)
 
     mat = np.array(report["cross_oracle_spearman_3x3"]["scTM"], dtype=np.float64)
@@ -597,8 +619,10 @@ def build_fig4_three_oracle(fig_dir: Path) -> None:
                 color="white" if mat[i, j] > 0.55 else C_DARK,
                 fontweight="bold",
             )
-    axes[2].set_title("c. Cross-Oracle scTM Spearman", pad=6)
-    fig.colorbar(im, ax=axes[2], fraction=0.046, pad=0.04)
+    add_panel_label(axes[2], "c", x=-0.16, y=1.06)
+    axes[2].set_title("Cross-oracle scTM concordance", pad=8)
+    cbar = fig.colorbar(im, ax=axes[2], fraction=0.046, pad=0.04)
+    cbar.set_label(r"Spearman $\rho$", fontsize=7.6)
 
     save_fig_pair(fig, fig_dir, "fig4_three_oracle_blind24")
 
@@ -639,7 +663,7 @@ def build_fig5_rfdiffusion(fig_dir: Path) -> None:
 
     configure_style()
     fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.25))
-    fig.subplots_adjust(wspace=0.29, left=0.055, right=0.988, top=0.86, bottom=0.24)
+    fig.subplots_adjust(wspace=0.31, left=0.06, right=0.988, top=0.84, bottom=0.23)
 
     x = np.arange(len(stats))
     cols = [s["color"] for s in stats]
@@ -658,21 +682,22 @@ def build_fig5_rfdiffusion(fig_dir: Path) -> None:
         badge_col = C_GREEN if s["gate"] else "#B91C1C"
         axes[0].text(x[idx_s], top_y, badge, ha="center", va="bottom", fontsize=5.6, fontweight="bold", color=badge_col)
     axes[0].annotate(
-        "He1 v2: #1 Boltz-1 85.4% (+35.8 pp, p<1e-4)",
+        "He1 v2: #1 Boltz-1 85.4%\n(+35.8 pp, $P < 10^{-4}$)",
         xy=(6.19, 102.5),
-        xytext=(-0.35, 118.5),
+        xytext=(-0.35, 122.0),
         arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.95, connectionstyle="arc3,rad=-0.04"),
         fontsize=6.0,
         fontweight="bold",
         color=C_DARK,
-        bbox=dict(boxstyle="round,pad=0.18", fc="#FFF7ED", ec=C_ORANGE, lw=0.7),
+        bbox=dict(boxstyle="round,pad=0.20", fc="#FFF7ED", ec=C_ORANGE, lw=0.7),
     )
     axes[0].set_xticks(x)
     axes[0].set_xticklabels([s["label"] for s in stats], rotation=22, ha="right", fontsize=7.0)
-    axes[0].set_ylim(0, 136.0)
+    axes[0].set_ylim(0, 150.0)
     axes[0].set_ylabel("Valid GeomPass (%)")
-    axes[0].set_title("a. Two-Oracle Valid GeomPass", pad=6)
-    axes[0].legend(loc="lower right", fontsize=6.0, frameon=True, ncol=2)
+    add_panel_label(axes[0], "a", x=-0.16, y=1.06)
+    axes[0].set_title("Two-oracle valid GeomPass", pad=8)
+    axes[0].legend(loc="upper right", bbox_to_anchor=(1.0, 1.0), fontsize=6.0, frameon=True, edgecolor="#E5E7EB", ncol=2)
     axes[0].grid(axis="y", linestyle="--", alpha=0.3)
 
     # Panel b: Backbone Coverage (/60) & Boltz-1 Valid Pass@80 (%)
@@ -689,7 +714,8 @@ def build_fig5_rfdiffusion(fig_dir: Path) -> None:
     axes[1].set_xticklabels([s["label"] for s in stats], rotation=22, ha="right", fontsize=7.0)
     axes[1].set_ylim(0, 118.0)
     axes[1].set_ylabel("Percentage (%)")
-    axes[1].set_title("b. Coverage (/60) & Boltz Valid@80", pad=6)
+    add_panel_label(axes[1], "b", x=-0.16, y=1.06)
+    axes[1].set_title("Coverage and Boltz-1 Valid@80", pad=8)
     axes[1].legend(loc="upper right", fontsize=5.9, frameon=True, ncol=2)
     axes[1].grid(axis="y", linestyle="--", alpha=0.3)
 
@@ -702,14 +728,15 @@ def build_fig5_rfdiffusion(fig_dir: Path) -> None:
     alloc_v2 = [int(stats[6]["len_alloc"][str(L)]) for L in lengths_vals]
 
     axes[2].bar(lx - bw, alloc_esm2, width=bw, color=C_SKY, edgecolor=C_DARK, linewidth=0.5, label="ESM-2 (short skew)")
-    axes[2].bar(lx, alloc_v1, width=bw, color=C_BLUE, edgecolor=C_DARK, linewidth=0.5, label="He1 v1 (rho=+0.39)")
-    axes[2].bar(lx + bw, alloc_v2, width=bw, color=C_ORANGE, edgecolor=C_DARK, linewidth=0.5, label="He1 v2 (rho=0.00)")
+    axes[2].bar(lx, alloc_v1, width=bw, color=C_BLUE, edgecolor=C_DARK, linewidth=0.5, label=r"He1 v1 ($\rho = +0.39$)")
+    axes[2].bar(lx + bw, alloc_v2, width=bw, color=C_ORANGE, edgecolor=C_DARK, linewidth=0.5, label=r"He1 v2 ($\rho = 0.00$)")
     axes[2].axhline(40.0, color=C_DARK, linestyle="--", linewidth=0.85, label="Uniform (40/240)")
     axes[2].set_xticks(lx)
-    axes[2].set_xticklabels([f"L={L}" for L in lengths_vals], fontsize=7.2)
+    axes[2].set_xticklabels([rf"$L={L}$" for L in lengths_vals], fontsize=7.2)
     axes[2].set_ylim(0, 108)
     axes[2].set_ylabel("Selected in Top-240")
-    axes[2].set_title("c. Length Allocation (Top-240)", pad=6)
+    add_panel_label(axes[2], "c", x=-0.16, y=1.06)
+    axes[2].set_title("Length allocation (Top-240)", pad=8)
     axes[2].legend(loc="upper right", fontsize=6.1, frameon=True)
     axes[2].grid(axis="y", linestyle="--", alpha=0.3)
 
@@ -727,7 +754,7 @@ def build_fig6_tts_scaling(fig_dir: Path) -> None:
 
     configure_style()
     fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.65))
-    fig.subplots_adjust(wspace=0.28, left=0.055, right=0.985, top=0.87, bottom=0.29)
+    fig.subplots_adjust(wspace=0.30, left=0.06, right=0.985, top=0.84, bottom=0.28)
 
     method_specs = [
         ("ProteinMPNN Only", "MPNN Only", C_ORANGE, "--", "o"),
@@ -767,7 +794,8 @@ def build_fig6_tts_scaling(fig_dir: Path) -> None:
     ax.set_ylabel("Boltz-1 Valid GeomPass (%)")
     ax.set_ylim(0, 108)
     ax.grid(axis="y", linestyle=":", alpha=0.35)
-    ax.set_title("a. Boltz-1 De Novo Validity vs. Search Budget")
+    add_panel_label(ax, "a", x=-0.16, y=1.06)
+    ax.set_title("Boltz-1 de novo validity vs. budget", pad=8)
 
     # Panel b: Dual-Oracle Consensus Pareto-F1 across scaling B
     ax = axes[1]
@@ -777,10 +805,11 @@ def build_fig6_tts_scaling(fig_dir: Path) -> None:
         ax.plot(x, y, linestyle=ls, marker=mk, markersize=5, linewidth=lw, color=col, label=lbl)
     ax.set_xticks(x)
     ax.set_xticklabels([f"B={b}" for b in budgets])
-    ax.set_ylabel("2-Oracle Consensus Pareto-F1")
+    ax.set_ylabel("2-Oracle consensus Pareto-F1")
     ax.set_ylim(0.10, 0.90)
     ax.grid(axis="y", linestyle=":", alpha=0.35)
-    ax.set_title("b. Dual-Oracle Pareto-F1 Under Scaling")
+    add_panel_label(ax, "b", x=-0.16, y=1.06)
+    ax.set_title("Dual-oracle consensus Pareto-F1", pad=8)
 
     # Panel c: Score-Length Spearman rho vs Budget B
     ax = axes[2]
@@ -791,10 +820,11 @@ def build_fig6_tts_scaling(fig_dir: Path) -> None:
         ax.plot(x, y, linestyle=ls, marker=mk, markersize=5, linewidth=lw, color=col, label=lbl)
     ax.set_xticks(x)
     ax.set_xticklabels([f"B={b}" for b in budgets])
-    ax.set_ylabel("Score-Length Spearman rho")
+    ax.set_ylabel(r"Score–length Spearman $\rho$")
     ax.set_ylim(-0.75, 0.65)
     ax.grid(axis="y", linestyle=":", alpha=0.35)
-    ax.set_title("c. Length-Bias Drift Across Search Compute")
+    add_panel_label(ax, "c", x=-0.16, y=1.06)
+    ax.set_title("Length-bias drift across budgets", pad=8)
 
     fig.legend(
         legend_handles,
@@ -823,7 +853,7 @@ def build_fig7_megascale_wetlab(fig_dir: Path) -> None:
 
     configure_style()
     fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.45))
-    fig.subplots_adjust(wspace=0.34, left=0.055, right=0.985, top=0.84, bottom=0.28)
+    fig.subplots_adjust(wspace=0.37, left=0.06, right=0.985, top=0.83, bottom=0.27)
 
     # Panel a: Cohort 1 Folded >1 & Stable >2 kcal/mol across methods
     ax = axes[0]
@@ -845,23 +875,29 @@ def build_fig7_megascale_wetlab(fig_dir: Path) -> None:
     f1_err_hi = [c1_by_m[k]["folded_gt1_ci"][1] * 100.0 - c1_by_m[k]["folded_gt1_rate"] * 100.0 for k, _ in order]
     f2_vals = [c1_by_m[k]["folded_gt2_rate"] * 100.0 for k, _ in order]
 
-    b1 = ax.bar(x - w / 2, f1_vals, width=w, color=C_BLUE, edgecolor=C_DARK, linewidth=0.55, label="Folded (dG > 1 kcal/mol)")
+    b1 = ax.bar(x - w / 2, f1_vals, width=w, color=C_BLUE, edgecolor=C_DARK, linewidth=0.55, label=r"Folded ($\Delta G > 1\ \mathrm{kcal\,mol}^{-1}$)")
     ax.errorbar(x - w / 2, f1_vals, yerr=[f1_err_lo, f1_err_hi], fmt="none", ecolor=C_DARK, elinewidth=0.9, capsize=2.0)
-    b2 = ax.bar(x + w / 2, f2_vals, width=w, color=C_SKY, edgecolor=C_DARK, linewidth=0.55, hatch="//", label="Stable (dG > 2 kcal/mol)")
+    b2 = ax.bar(x + w / 2, f2_vals, width=w, color=C_SKY, edgecolor=C_DARK, linewidth=0.55, hatch="//", label=r"Stable ($\Delta G > 2\ \mathrm{kcal\,mol}^{-1}$)")
     b1[4].set_facecolor(C_GREEN)
     b2[4].set_facecolor("#7CE0C3")
-    ax.axhline(c1["base_folded_gt1"] * 100.0, color=C_GRAY, linestyle=":", linewidth=1.0, label="Pool avg (>1)")
+    ax.axhline(c1["base_folded_gt1"] * 100.0, color=C_GRAY, linestyle=":", linewidth=1.0, label="Pool baseline (>1)")
     ax.set_xticks(x)
     ax.set_xticklabels([lbl for _, lbl in order], rotation=30, ha="right", fontsize=7.0)
-    ax.set_ylabel("Wet-Lab Success Rate (%)")
-    ax.set_ylim(0, 134)
-    ax.set_title("a. Wet-Lab Stability Triage (N=1,440, Top-25%)")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="none", ncol=2, fontsize=6.2)
+    ax.set_ylabel("Wet-lab success rate (%)")
+    ax.set_ylim(0, 138)
+    add_panel_label(ax, "a", x=-0.16, y=1.06)
+    ax.set_title("Wet-lab stability triage (N = 1,440)", pad=8)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="none", ncol=1, fontsize=6.0)
     ax.text(4 - w / 2, f1_vals[4] + 4.5, f"{f1_vals[4]:.1f}%", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_GREEN)
 
     # Panel b: Mechanistic split — length-controlled partial Spearman
     ax = axes[1]
-    sig_labels = ["ProteinMPNN\n(s_struct)", "ESM-2\n(s_seq)", "Spectral Entropy\n(H6 S_spec)", "Neg. Anisotropy\n(H6 -A)"]
+    sig_labels = [
+        r"ProteinMPNN" + "\n" + r"($s_{\mathrm{struct}}$)",
+        r"ESM-2" + "\n" + r"($s_{\mathrm{seq}}$)",
+        r"Spectral entropy" + "\n" + r"(H6 $S_{\mathrm{spec}}$)",
+        r"Neg. anisotropy" + "\n" + r"(H6 $-A$)",
+    ]
     a120 = json.loads((REPO_ROOT / "autoresearch" / "real_npu_experiment" / "ablation_table_real_120.json").read_text(encoding="utf-8"))
     a120_pc = {r["signal"]: r["partial_scTM"] for r in a120["partial_correlations"]}
     gen_vals = [
@@ -884,24 +920,25 @@ def build_fig7_megascale_wetlab(fig_dir: Path) -> None:
     ]
     y = np.arange(len(sig_labels))
     h = 0.25
-    ax.barh(y - h, gen_vals, height=h, color=C_ORANGE, edgecolor=C_DARK, linewidth=0.5, label="De novo scTM|L")
-    ax.barh(y, nat_dg_vals, height=h, color=C_BLUE, edgecolor=C_DARK, linewidth=0.5, label="Wet-lab dG Nat (n=720)")
-    ax.barh(y + h, dn_dg_vals, height=h, color=C_GREEN, edgecolor=C_DARK, linewidth=0.5, label="Wet-lab dG DeNovo (n=720)")
+    ax.barh(y - h, gen_vals, height=h, color=C_ORANGE, edgecolor=C_DARK, linewidth=0.5, label=r"Natural gen. scTM $|$ $L$")
+    ax.barh(y, nat_dg_vals, height=h, color=C_BLUE, edgecolor=C_DARK, linewidth=0.5, label=r"Wet-lab $\Delta G$ natural ($n=720$)")
+    ax.barh(y + h, dn_dg_vals, height=h, color=C_GREEN, edgecolor=C_DARK, linewidth=0.5, label=r"Wet-lab $\Delta G$ de novo ($n=720$)")
     ax.axvline(0.0, color=C_DARK, linewidth=0.9)
     ax.set_yticks(y)
     ax.set_yticklabels(sig_labels, fontsize=7.2)
     ax.set_ylim(3.55, -1.35)
     ax.set_xlim(-0.26, 0.70)
-    ax.set_xlabel("Length-Controlled Partial Spearman rho")
-    ax.set_title("b. Signal Inversion: Collapse vs. dG_folding")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.95, edgecolor="none", ncol=1, fontsize=6.1)
+    ax.set_xlabel(r"Length-controlled partial Spearman $\rho$")
+    add_panel_label(ax, "b", x=-0.30, y=1.06)
+    ax.set_title(r"Signal inversion: collapse vs. $\Delta G_{\mathrm{folding}}$", pad=8)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.95, edgecolor="none", ncol=1, fontsize=6.0)
 
     # Panel c: Cohort 1 coverage vs AUROC (>1 kcal/mol)
     ax = axes[2]
     scatter_specs = [
         ("ProteinMPNN Only", "MPNN", C_ORANGE, "o", (-8, 8)),
         ("ESM-2 + Sanity Gate", "ESM-2+G", C_PURPLE, "^", (6, -4)),
-        ("H1 Only (Rank Disagr.)", "H1 Only\n(PF1=0.754)", C_GREEN, "*", (-20, -24)),
+        ("H1 Only (Rank Disagr.)", "H1 Only\n(PF1 = 0.754)", C_GREEN, "*", (-20, -24)),
         ("H6 v1 (Spectral Geom.)", "H6 v1", C_GRAY, "X", (6, -3)),
         ("He1 v1 (Global Z)", "He1 v1", C_SKY, "D", (-24, 9)),
         ("He1-Pareto-Hybrid (alpha=0.1)", "Hybrid*", C_BLUE, "P", (5, -13)),
@@ -915,12 +952,13 @@ def build_fig7_megascale_wetlab(fig_dir: Path) -> None:
         ax.scatter([cov], [auc], color=col, marker=mk, s=sz, edgecolors=C_DARK, linewidths=0.7, zorder=4)
         ax.annotate(lbl, (cov, auc), xytext=(ox, oy), textcoords="offset points", fontsize=6.7, fontweight="bold" if "H1" in lbl else "normal")
     ax.axhline(0.50, color=C_GRAY, linestyle="--", linewidth=0.85, alpha=0.7)
-    ax.set_xlabel("Domains Covered (/60)")
-    ax.set_ylabel("Wet-Lab AUROC (dG > 1 kcal/mol)")
+    ax.set_xlabel("Domains covered (/60)")
+    ax.set_ylabel(r"Wet-lab AUROC ($\Delta G > 1\ \mathrm{kcal\,mol}^{-1}$)")
     ax.set_xlim(18, 42)
     ax.set_ylim(0.41, 0.74)
     ax.grid(True, linestyle=":", alpha=0.35)
-    ax.set_title("c. Coverage vs. Stability AUROC Attribution")
+    add_panel_label(ax, "c", x=-0.16, y=1.06)
+    ax.set_title("Coverage vs. stability AUROC", pad=8)
 
     save_fig_pair(fig, fig_dir, "fig7_megascale_wetlab")
 
@@ -931,27 +969,27 @@ def build_figS1_threshold_sensitivity(fig_dir: Path) -> None:
     keys = [f"plddt_{t:.1f}" for t in taus]
 
     method_styles = [
-        ("He1 Evolved (Ours)", C_GREEN, "-", "o", 2.3, 4.8),
-        ("H6 Only (Spectral Geom.)", C_BLUE, "--", "s", 2.0, 4.4),
-        ("ESM-2 650M Only", C_GOLD, "-.", "^", 1.7, 4.2),
-        ("ProteinMPNN Only", C_ORANGE, "-", "D", 1.9, 4.3),
-        ("All Unfiltered", C_GRAY, ":", "x", 1.5, 4.2),
+        ("He1 Evolved (Ours)", "He1 v1 (Global Z)", C_GREEN, "-", "o", 2.3, 4.8),
+        ("H6 Only (Spectral Geom.)", "H6 Only (Spectral Geom.)", C_BLUE, "--", "s", 2.0, 4.4),
+        ("ESM-2 650M Only", "ESM-2 650M Only", C_GOLD, "-.", "^", 1.7, 4.2),
+        ("ProteinMPNN Only", "ProteinMPNN Only", C_ORANGE, "-", "D", 1.9, 4.3),
+        ("All Unfiltered", "All Unfiltered", C_GRAY, ":", "x", 1.5, 4.2),
     ]
 
     configure_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.55))
-    fig.subplots_adjust(wspace=0.25, left=0.065, right=0.98, top=0.81, bottom=0.16)
+    fig.subplots_adjust(wspace=0.25, left=0.065, right=0.98, top=0.79, bottom=0.16)
 
-    for ax, vname, title in [
-        (ax1, "pooled_unique11_156", "a. Pooled Unique-11 Targets (N=156, Top-39)"),
-        (ax2, "v3_clean_96", "b. Strict Clean Dev-6 Targets (N=96, Top-24)"),
+    for panel_letter, ax, vname, title in [
+        ("a", ax1, "pooled_unique11_156", "Pooled Unique-11 targets (N = 156, Top-39)"),
+        ("b", ax2, "v3_clean_96", "Strict clean Dev-6 targets (N = 96, Top-24)"),
     ]:
         view = audit[vname]
         by_m = {m["method"]: m for m in view["methods"]}
 
         ax.axvspan(75.0, 80.0, color="#FFF3CD", alpha=0.55, zorder=0, label="ESMFold fp16 [75, 80] zone")
 
-        for m_name, col, ls, mk, lw, ms in method_styles:
+        for m_name, disp_lbl, col, ls, mk, lw, ms in method_styles:
             sw = by_m[m_name]["threshold_sweep"]
             vals = [sw[k] * 100.0 for k in keys]
             ax.plot(
@@ -962,15 +1000,16 @@ def build_figS1_threshold_sensitivity(fig_dir: Path) -> None:
                 marker=mk,
                 linewidth=lw,
                 markersize=ms,
-                label=m_name,
+                label=disp_lbl,
                 zorder=3,
             )
 
         ax.axvline(80.0, color=C_DARK, linestyle="--", linewidth=0.9, alpha=0.7)
         ax.axvline(77.5, color=C_DARK, linestyle=":", linewidth=0.9, alpha=0.6)
+        add_panel_label(ax, panel_letter, x=-0.11, y=1.05)
         ax.set_title(title, pad=8)
-        ax.set_xlabel("ESMFold pLDDT Cutoff $\\tau$ (with scTM > 0.80 & scRMSD < 2.0 Å)")
-        ax.set_ylabel("Pass Rate (%)")
+        ax.set_xlabel(r"ESMFold pLDDT cutoff $\tau$ ($\mathrm{scTM} > 0.80$, $\mathrm{scRMSD} < 2.0\ \mathrm{\AA}$)")
+        ax.set_ylabel("Pass rate (%)")
         ax.set_xlim(69.5, 80.6)
         ax.set_ylim(0, 105)
         ax.grid(axis="y", linestyle="--", alpha=0.3)
