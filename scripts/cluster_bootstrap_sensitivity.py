@@ -10,7 +10,12 @@ Outputs: `paper1_comms_bio/.research_integrity/cluster_bootstrap_audit.json`.
 from __future__ import annotations
 
 import json
+import os
 import sys
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 

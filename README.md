@@ -1,8 +1,9 @@
 # He1: Mitigating Goodhart's Law in Test-Time Protein Design
 
-Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pre-registration lock, statistical sensitivity audits, and figure generation scripts for **"Rank-calibrated epistemic consensus and spectral guardrails mitigate Goodhart's Law in protein design"**.
+Official open-source benchmark artifacts, scoring code, ESM-IF1 comparator pipeline, cryptographic SHA-256 pre-registration lock, statistical sensitivity audits, and figure generation scripts for **"Decoupling Goodhart collapse and thermodynamic stability in training-free computational protein design"**.
 
-> **Archival Status**: Live public release `v1.0.2` (MIT License). Permanent Zenodo archival DOI snapshot will be minted from GitHub release `v1.0.2` upon publication.
+> **Archival Status**: Local release `v1.1.0` (MIT License). Permanent Zenodo archival DOI snapshot will be minted from GitHub release `v1.1.0` upon publication.  
+> **Author**: Jihui Guo (School of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing 210044, China; `202563420028@nuist.edu.cn`; ORCID: [`0009-0008-7414-7044`](https://orcid.org/0009-0008-7414-7044)). No external funding; no competing interests.
 
 ---
 
@@ -38,7 +39,8 @@ Official open-source benchmark artifacts, scoring code, cryptographic SHA-256 pr
 │   │   └── *metrics.json, *audit.json            # Boltz-1 MSA (N=187 & N=205), Chai-1 (N=205), 3-oracle audits
 │   ├── rfdiffusion_ablation_k60/                 # Unconditional RFdiffusion (K=60, N=960, N_union=698)
 │   ├── tts_scaling_ablation/                     # Test-time compute scaling B=8..128 (N=2,304, N_union=433)
-│   └── megascale_wetlab_audit/                   # Mega-Scale proteolysis Cohort 1 (N=1,440) & Cohort 2 (N=339)
+│   ├── megascale_wetlab_audit/                   # Mega-Scale proteolysis Cohort 1 (N=1,440) & Cohort 2 (N=339)
+│   └── esm_if1_baseline/                         # Cross-family ESM-IF1 (gvp4_t16_142M_UR50) comparator & audits
 ├── shared_infra/
 │   ├── foldbench_post2023_clean/                 # Locked Blind-24 monomer structures (24 backbones)
 │   ├── run_hidevlab_test24_blind.py              # Locked Blind-24 ProteinMPNN + ESM-2 + ESMFold pipeline
@@ -74,7 +76,8 @@ Running `scripts/verify_reproducibility.py` checks:
 - **54/54 SHA-256 match** against `autoresearch/blind_test24/preregistration_lock.json`
 - **Symbolic & numerical invariants** (SymPy derivative/odd symmetry of Eq. 1, `1.00*mu - 0.65*Delta`, 64-channel SVD `[0, 1]` bounds, and $\log L_i$ OLS residual orthogonality)
 - **Full cluster-bootstrap & Holm–Bonferroni sensitivity regeneration** (`results/cluster_bootstrap_audit.json`, `seed=42`)
-- **Publication figure regeneration** (all 8 main & supplementary figures: `figures/fig1_discovery_goodhart.{png,pdf}`, `fig2_ablation_evolution.{png,pdf}`, `fig3_pareto_frontier.{png,pdf}`, `fig4_three_oracle_blind24.{png,pdf}`, `fig5_rfdiffusion_two_oracle.{png,pdf}`, `fig6_tts_scaling.{png,pdf}`, `fig7_megascale_wetlab.{png,pdf}`, `figS1_threshold_sensitivity.{png,pdf}`)
+- **Publication figure regeneration** (all 8 main & supplementary figures: `figures/fig1_goodhart_inversion.{png,pdf}`, `fig2_component_ablation.{png,pdf}`, `fig3_pareto_frontier.{png,pdf}`, `fig4_three_oracle_blind24.{png,pdf}`, `fig5_rfdiffusion_two_oracle.{png,pdf}`, `fig6_tts_scaling.{png,pdf}`, `fig7_megascale_wetlab.{png,pdf}`, `figS1_threshold_sensitivity.{png,pdf}`; in *Nature Computational Science*, `fig2_component_ablation` and `figS1_threshold_sensitivity` correspond to `ext_fig1_component_ablation` and `ext_fig2_threshold_sensitivity`, while `fig3`–`fig7` correspond to `fig2`–`fig6`)
+- **Cross-family ESM-IF1 comparator artifacts** (`autoresearch/esm_if1_baseline/esm_if1_comparator_audit.json`, `esm_if1_scores.npz`)
 
 ---
 
@@ -86,6 +89,7 @@ Running `scripts/verify_reproducibility.py` checks:
 | `Blind-24` (`N=384` / `N=205` union) | `ESMFold v1` (`T4-safe`), `Boltz-1 2.2.1` (`--use_msa_server`), `Chai-1 0.6.1` | NVIDIA L4 / T4 GPU | `42` |
 | `RFdiffusion` (`K=60`) & TTS (`B=8..128`) | `RFdiffusion Base_ckpt.pt`, `ESMFold v1`, `Boltz-1 2.2.1` (`msa=empty`) | NVIDIA L4 GPU | `42` |
 | Mega-Scale Wet-Lab (`N=1,440` + `339`) | `ProteinMPNN v_48_020.pt` (4 orders), `ESM-2 650M` (`float32`), `RosettaCommons/MegaScale` `dataset2` | NVIDIA L4 GPU | `42` |
+| Cross-Family Comparator | `ESM-IF1` (`esm_if1_gvp4_t16_142M_UR50`, cached encoder states) | NVIDIA L4 GPU | `42` |
 
 ---
 

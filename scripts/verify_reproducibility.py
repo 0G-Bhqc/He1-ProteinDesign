@@ -16,6 +16,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -78,11 +80,18 @@ def verify_math_invariants() -> None:
 
 
 def run_reproduction_scripts() -> None:
-    subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "cluster_bootstrap_sensitivity.py")], check=True, cwd=REPO_ROOT)
-    subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "build_figures.py")], check=True, cwd=REPO_ROOT)
+    py_exe = shutil.which("python") if Path(sys.executable).is_dir() else sys.executable
+    env = {
+        **os.environ,
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+    }
+    subprocess.run([py_exe, str(REPO_ROOT / "scripts" / "cluster_bootstrap_sensitivity.py")], check=True, cwd=REPO_ROOT, env=env)
+    subprocess.run([py_exe, str(REPO_ROOT / "scripts" / "build_figures.py")], check=True, cwd=REPO_ROOT, env=env)
     for stem in [
-        "fig1_discovery_goodhart",
-        "fig2_ablation_evolution",
+        "fig1_goodhart_inversion",
+        "fig2_component_ablation",
         "fig3_pareto_frontier",
         "fig4_three_oracle_blind24",
         "fig5_rfdiffusion_two_oracle",
@@ -93,9 +102,15 @@ def run_reproduction_scripts() -> None:
         for ext in (".png", ".pdf"):
             p = REPO_ROOT / "figures" / f"{stem}{ext}"
             assert p.exists() and p.stat().st_size > 0, f"Missing generated figure: {p}"
+    for rel in (
+        "autoresearch/esm_if1_baseline/esm_if1_comparator_audit.json",
+        "autoresearch/esm_if1_baseline/esm_if1_scores.npz",
+    ):
+        p = REPO_ROOT / rel
+        assert p.exists() and p.stat().st_size > 0, f"Missing ESM-IF1 comparator artifact: {p}"
     out_json = REPO_ROOT / "results" / "cluster_bootstrap_audit.json"
     assert out_json.exists() and out_json.stat().st_size > 0
-    print("[PASS] cluster_bootstrap_sensitivity.py and build_figures.py reproduced cleanly (all 8 PNG+PDF pairs).")
+    print("[PASS] cluster_bootstrap_sensitivity.py, ESM-IF1 comparator artifacts, and build_figures.py reproduced cleanly (all 8 PNG+PDF pairs).")
 
 
 def main() -> int:
